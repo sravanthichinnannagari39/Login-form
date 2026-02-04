@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Form</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            text-align: center;
+        }
+
+        .login-box {
+            width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            border: 3px solid black;
+            border-radius: 30px;
+        }
+
+        .login-title {
+            background: #eef6ff;
+            border-radius: 30px;
+            padding: 10px;
+            font-size: 48px;
+            margin-bottom: 30px;
+        }
+
+        .form-row {
+            text-align: left;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        input {
+            width: 220px;
+            height: 25px;
+            border-radius: 15px;
+            border: 1px solid black;
+            padding-left: 10px;
+        }
+
+        .login-btn {
+            width: 250px;
+            height: 35px;
+            background: #7b2cbf;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Simple Login Form</h1>
+
+<div class="login-box">
+    <div class="login-title">Login Form</div>
+
+    <form onsubmit="return login()">
+        <div class="form-row">
+            Email
+            <input type="email" id="email" required>
+        </div>
+
+        <div class="form-row">
+            Password
+            <input type="password" id="password" required>
+        </div>
+
+        <br>
+        <button class="login-btn" type="submit">Login</button>
+    </form>
+</div>
+
+<script>
+function login() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    // simple condition (demo)
+    if (email === "admin@gmail.com" && password === "1234") {
+        window.location.href = "next.html";   // 👉 another page
+        return false;
+    } else {
+        alert("Invalid login details");
+        return false;
+    }
+}
+</script>
+
+</body>
+</html>
